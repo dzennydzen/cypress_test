@@ -1,4 +1,4 @@
-name: Run Cypress tests
+name: Cypress Tests
 
 on:
   push:
@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -22,5 +22,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Запуск Cypress + сервера на npm run start
       - name: Run Cypress tests
-        run: npx cypress run
+        uses: cypress-io/github-action@v6
+        with:
+          start: npm run start
+          wait-on: http://localhost:8080
+          wait-on-timeout: 60
