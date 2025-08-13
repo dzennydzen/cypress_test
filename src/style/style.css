@@ -1,0 +1,30 @@
+* {
+    /* border: 1px solid black; */
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    border: 1px solid black;
+    padding: 20px;
+}
+
+.title {
+    margin: 0;
+    padding: 0;
+}
+
+.img_card_container {
+    margin: 10px 0;
+}
+
+.unselected {
+    filter: grayscale(80%) brightness(70%);
+}
